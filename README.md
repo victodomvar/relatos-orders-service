@@ -1,6 +1,6 @@
 # relatos-orders-service
 
-Microservicio de ordenes de compra de Relatos de Papel construido con Spring Boot, Spring Web, Spring Data JPA, H2, Eureka Discovery Client, OpenFeign y Actuator.
+Microservicio de ordenes de compra de Relatos de Papel construido con Spring Boot, Spring Web, Spring Data JPA, H2, PostgreSQL con perfil `postgres`, Eureka Discovery Client, OpenFeign y Actuator.
 
 ## Requisitos
 
@@ -23,6 +23,14 @@ Desde esta carpeta:
 mvn spring-boot:run
 ```
 
+Con PostgreSQL, arranca primero la base de datos desde `../database` y despues ejecuta:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+```
+
+El perfil `postgres` usa `jdbc:postgresql://localhost:5432/orders_db`, valida el esquema existente y desactiva la inicializacion SQL de Spring porque la tabla `purchase_orders` se crea desde los scripts de `database/init`.
+
 O compilar y ejecutar el JAR:
 
 ```bash
@@ -40,6 +48,7 @@ El servicio arranca en `http://localhost:8082` y se registra en Eureka con el no
 - `DELETE /api/orders/{id}`: elimina una orden.
 - `GET /actuator/health`: estado del servicio.
 - `GET /h2-console`: consola H2, JDBC URL `jdbc:h2:mem:ordersdb`, usuario `sa`, password vacio.
+- PostgreSQL: JDBC URL `jdbc:postgresql://localhost:5432/orders_db`, usuario `relatos`, password `relatos`.
 
 ## Ejemplos curl
 
